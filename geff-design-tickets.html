@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geff Sport — Solicitudes de Diseño</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;900&family=Rubik+Mono+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --cyan: #21bec5;
+  --cyan-dark: #178e93;
+  --cyan-pale: rgba(33,190,197,0.10);
+  --yellow: #efe300;
+  --yellow-pale: rgba(239,227,0,0.12);
+  --gray: #5b5b5b;
+  --light: #b5b5b5;
+  --bg: #0a0a0a;
+  --bg2: #141414;
+  --bg3: #1c1c1c;
+  --bg4: #242424;
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f0f0f0;
+  --text2: #999;
+  --text3: #666;
+  --radius: 10px;
+  --radius-lg: 16px;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rubik', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* ── NOISE TEXTURE OVERLAY ── */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* ── HEADER ── */
+.site-header {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 2rem;
+  height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.logo {
+  display: flex; align-items: center; gap: 12px;
+}
+.logo-mark {
+  background: var(--cyan);
+  color: #000;
+  font-weight: 700;
+  font-size: 11px;
+  letter-spacing: 2.5px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+.logo-text {
+  font-size: 13px;
+  color: var(--text2);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.header-contact {
+  font-size: 12px;
+  color: var(--text2);
+  display: flex; align-items: center; gap: 6px;
+}
+.header-contact i { color: var(--cyan); }
+
+/* ── HERO ── */
+.hero {
+  position: relative;
+  overflow: hidden;
+  padding: 5rem 2rem 4rem;
+  text-align: center;
+  z-index: 1;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 300px;
+  background: radial-gradient(ellipse at center, rgba(33,190,197,0.18) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1rem;
+}
+.hero-title {
+  font-family: 'Rubik Mono One', monospace;
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #fff;
+  margin-bottom: 1.5rem;
+  letter-spacing: -1px;
+}
+.hero-title span { color: var(--cyan); }
+.hero-desc {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 520px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+.hero-cta {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--cyan);
+  color: #000;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  padding: 14px 32px;
+  border-radius: 6px;
+  text-decoration: none;
+  border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  font-family: inherit;
+  text-transform: uppercase;
+}
+.hero-cta:hover { background: #1aadb4; transform: translateY(-1px); }
+
+.hero-badges {
+  display: flex; justify-content: center; flex-wrap: wrap; gap: 10px;
+  margin-top: 2.5rem;
+}
+.hero-badge {
+  font-size: 12px; color: var(--text2);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 6px 14px;
+  display: flex; align-items: center; gap: 6px;
+}
+.hero-badge i { color: var(--cyan); font-size: 13px; }
+
+/* ── DIVIDER ── */
+.section-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 0;
+}
+
+/* ── MAIN LAYOUT ── */
+.app-container {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 5rem;
+  position: relative; z-index: 1;
+}
+
+/* ── STEP PROGRESS ── */
+.progress-wrap {
+  display: flex; align-items: center;
+  margin-bottom: 2.5rem;
+  gap: 0;
+}
+.prog-step {
+  display: flex; align-items: center; gap: 8px;
+  flex: 1;
+}
+.prog-dot {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 600; color: var(--text3);
+  flex-shrink: 0;
+  transition: all 0.25s;
+}
+.prog-dot.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-pale); }
+.prog-dot.done { border-color: var(--cyan); background: var(--cyan); color: #000; }
+.prog-label {
+  font-size: 11px; color: var(--text3);
+  white-space: nowrap;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+  display: none;
+}
+@media(min-width: 600px) { .prog-label { display: block; } }
+.prog-label.active { color: var(--cyan); }
+.prog-label.done { color: var(--text2); }
+.prog-line {
+  flex: 1; height: 1px; background: var(--border);
+  margin: 0 8px;
+  min-width: 12px;
+}
+.prog-line.done { background: var(--cyan); opacity: 0.5; }
+
+/* ── CARDS ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-bottom: 1rem;
+}
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--cyan);
+  margin-bottom: 1.5rem;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title i { font-size: 15px; }
+
+/* ── FORM ELEMENTS ── */
+.field { margin-bottom: 1.25rem; }
+.field:last-child { margin-bottom: 0; }
+.field label {
+  display: block;
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+.field label span { color: var(--cyan); }
+
+input[type=text], input[type=email], input[type=url], input[type=date], select, textarea {
+  width: 100%;
+  background: var(--bg3);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 11px 14px;
+  font-size: 14px;
+  color: var(--text);
+  font-family: 'Rubik', sans-serif;
+  transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px rgba(33,190,197,0.12);
+}
+textarea { min-height: 80px; resize: vertical; }
+select { cursor: pointer; }
+select option { background: var(--bg3); }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+@media(max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ── RADIO OPTIONS ── */
+.radio-group { display: flex; flex-direction: column; gap: 10px; }
+.radio-opt {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.radio-opt:hover { border-color: rgba(33,190,197,0.4); }
+.radio-opt.sel { border-color: var(--cyan); background: var(--cyan-pale); }
+.radio-opt input[type=radio] { margin-top: 3px; accent-color: var(--cyan); flex-shrink: 0; }
+.radio-opt-title { font-size: 14px; font-weight: 500; color: var(--text); }
+.radio-opt-desc { font-size: 12px; color: var(--text2); margin-top: 2px; }
+
+/* ── UPLOAD ── */
+.upload-zone {
+  border: 1.5px dashed var(--border2);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+.upload-zone:hover { border-color: var(--cyan); }
+.upload-zone i { font-size: 26px; color: var(--cyan); display: block; margin-bottom: 6px; }
+.upload-zone .uz-text { font-size: 13px; color: var(--text2); }
+.upload-zone .uz-formats { font-size: 11px; color: var(--text3); margin-top: 4px; }
+.file-msg { font-size: 12px; margin-top: 6px; display: none; align-items: center; gap: 5px; }
+.file-msg.ok { color: #22c55e; display: flex; }
+.file-msg.err { color: #ef4444; display: flex; }
+
+/* ── SEARCH + LIST ── */
+.search-wrap { position: relative; margin-bottom: 8px; }
+.search-wrap i { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--text3); font-size: 16px; pointer-events: none; }
+.search-input {
+  padding-left: 38px !important;
+}
+.scroll-list {
+  max-height: 220px;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
+.scroll-list-item {
+  padding: 10px 14px;
+  font-size: 13px;
+  color: var(--text2);
+  cursor: pointer;
+  border-bottom: 1px solid var(--border);
+  transition: background 0.12s, color 0.12s;
+}
+.scroll-list-item:last-child { border-bottom: none; }
+.scroll-list-item:hover { background: var(--bg4); color: var(--text); }
+.scroll-list-item.picked { background: var(--cyan-pale); color: var(--cyan); font-weight: 500; }
+
+/* ── COLLECTION GRID ── */
+.coll-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+  max-height: 240px;
+  overflow-y: auto;
+  margin-top: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border2) transparent;
+}
+.coll-item {
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 10px;
+  color: var(--text2);
+}
+.coll-item:hover { border-color: rgba(33,190,197,0.5); color: var(--text); }
+.coll-item.sel { border-color: var(--cyan); background: var(--cyan-pale); color: var(--cyan); font-weight: 500; }
+.coll-swatch {
+  width: 36px; height: 36px;
+  border-radius: 5px;
+  margin: 0 auto 5px;
+}
+
+/* ── SELECTED PILL ── */
+.sel-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--cyan-pale);
+  border: 1px solid rgba(33,190,197,0.35);
+  color: var(--cyan);
+  font-size: 12px; font-weight: 500;
+  padding: 5px 12px;
+  border-radius: 100px;
+  margin-top: 8px;
+}
+
+/* ── NOTICE ── */
+.notice {
+  background: var(--yellow-pale);
+  border: 1px solid rgba(239,227,0,0.25);
+  border-radius: var(--radius);
+  padding: 12px 16px;
+  font-size: 13px;
+  color: var(--text2);
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.notice i { color: var(--yellow); font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+
+/* ── SUMMARY TABLE ── */
+.summary-row {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+  gap: 16px;
+}
+.summary-row:last-child { border-bottom: none; }
+.summary-row .sr-k { font-size: 12px; color: var(--text3); flex-shrink: 0; min-width: 120px; }
+.summary-row .sr-v { font-size: 13px; color: var(--text); font-weight: 500; text-align: right; }
+
+/* ── BUTTONS ── */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Rubik', sans-serif;
+  cursor: pointer;
+  border: none;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+.btn-primary {
+  background: var(--cyan);
+  color: #000;
+}
+.btn-primary:hover { background: #1aadb4; transform: translateY(-1px); }
+.btn-outline {
+  background: transparent;
+  color: var(--text2);
+  border: 1px solid var(--border2);
+}
+.btn-outline:hover { border-color: var(--cyan); color: var(--cyan); }
+.btn-full { width: 100%; justify-content: center; }
+.btn-row { display: flex; gap: 10px; margin-top: 1.5rem; }
+.btn-row .btn-primary { flex: 1; justify-content: center; }
+
+/* ── CONDITIONAL SECTIONS ── */
+.cond { display: none; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px solid var(--border); }
+
+/* ── TICKET RESULT ── */
+#ticketResult { display: none; }
+
+.ticket-header {
+  text-align: center;
+  padding: 2.5rem 0 2rem;
+}
+.tick-icon {
+  width: 64px; height: 64px;
+  background: var(--cyan-pale);
+  border: 2px solid var(--cyan);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 28px; color: var(--cyan);
+}
+.ticket-id {
+  font-family: 'Rubik Mono One', monospace;
+  font-size: 2rem;
+  color: var(--cyan);
+  letter-spacing: 4px;
+  margin-bottom: 4px;
+}
+.ticket-date { font-size: 12px; color: var(--text2); }
+
+/* ── CHANGES BAR ── */
+.changes-track {
+  display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+}
+.c-dot {
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700;
+  transition: all 0.2s;
+}
+.c-dot.free { background: var(--cyan); color: #000; }
+.c-dot.free.used { background: var(--bg4); color: var(--text3); border: 1px solid var(--border2); }
+.c-dot.paid { background: var(--yellow); color: #000; }
+
+.changes-log { margin-top: 12px; }
+.change-entry {
+  display: flex; gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  align-items: flex-start;
+}
+.change-entry:last-child { border-bottom: none; }
+.change-num { color: var(--cyan); font-weight: 700; min-width: 20px; flex-shrink: 0; }
+.change-text { color: var(--text2); flex: 1; }
+.change-cost { color: var(--yellow); font-size: 11px; font-weight: 700; flex-shrink: 0; }
+
+/* ── TIME BADGES ── */
+.time-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+}
+.time-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  display: flex; align-items: center; gap: 12px;
+}
+.time-card i { font-size: 20px; color: var(--cyan); flex-shrink: 0; }
+.time-card-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.8px; }
+.time-card-val { font-size: 15px; font-weight: 600; color: var(--text); }
+
+/* ── EMAIL NOTIFICATION BOX ── */
+.notif-box {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cyan);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  font-size: 13px;
+  color: var(--text2);
+  line-height: 1.6;
+}
+.notif-box strong { color: var(--text); }
+
+/* ── ADD CHANGE AREA ── */
+.add-change-area { display: flex; gap: 10px; align-items: flex-start; }
+.add-change-area textarea { flex: 1; min-height: 60px; }
+
+/* ── FOOTER ── */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 2rem;
+  text-align: center;
+  font-size: 12px;
+  color: var(--text3);
+  position: relative; z-index: 1;
+}
+.site-footer a { color: var(--cyan); text-decoration: none; }
+
+/* ── VIEW TICKET LOOKUP ── */
+.lookup-panel {
+  max-width: 420px; margin: 0 auto 2rem;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  display: none;
+}
+.lookup-panel.show { display: block; }
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-in { animation: fadeUp 0.35s ease both; }
+
+/* ── MOBILE ── */
+@media(max-width: 480px) {
+  .hero { padding: 3rem 1.25rem 2.5rem; }
+  .card { padding: 1.25rem; }
+  .app-container { padding: 2rem 1rem 4rem; }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo">
+    <div class="logo-mark">Geff</div>
+    <div class="logo-text">Design Studio</div>
+  </div>
+  <div class="header-contact">
+    <i class="ti ti-mail"></i>
+    <a href="mailto:design@geff.eu" style="color:var(--text2); text-decoration:none;">design@geff.eu</a>
+  </div>
+</header>
+
+<section class="hero">
+  <p class="hero-eyebrow">Servicio de diseño gráfico personalizado</p>
+  <h1 class="hero-title">DISEÑA TU<br><span>EQUIPACIÓN</span></h1>
+  <p class="hero-desc">Rellena el formulario, recibe tu número de ticket y el primer boceto en aproximadamente 8 horas. Cada solicitud incluye 3 cambios gratuitos.</p>
+  <button class="hero-cta" onclick="document.getElementById('formSection').scrollIntoView({behavior:'smooth'})">
+    <i class="ti ti-arrow-down"></i> Solicitar diseño
+  </button>
+  <div class="hero-badges">
+    <div class="hero-badge"><i class="ti ti-clock"></i> Boceto en ~8 horas</div>
+    <div class="hero-badge"><i class="ti ti-refresh"></i> 3 cambios incluidos</div>
+    <div class="hero-badge"><i class="ti ti-layout-grid"></i> 135 colecciones</div>
+    <div class="hero-badge"><i class="ti ti-shirt"></i> +399 artículos</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<main class="app-container" id="formSection">
+
+  <!-- LOOKUP TICKET -->
+  <div style="text-align:center; margin-bottom:1.5rem;">
+    <button class="btn btn-outline" onclick="toggleLookup()" id="lookupBtn">
+      <i class="ti ti-search"></i> Consultar ticket existente
+    </button>
+  </div>
+  <div class="lookup-panel" id="lookupPanel">
+    <div class="card-title" style="margin-bottom:1rem;"><i class="ti ti-ticket"></i> Acceder a tu ticket</div>
+    <div class="field">
+      <label>Número de ticket</label>
+      <input type="text" id="lookupInput" placeholder="GFF-20260526-1234">
+    </div>
+    <button class="btn btn-primary btn-full" onclick="lookupTicket()">
+      <i class="ti ti-arrow-right"></i> Acceder
+    </button>
+    <div id="lookupMsg" style="font-size:12px; color:var(--text3); margin-top:8px; text-align:center;"></div>
+  </div>
+
+  <!-- FORM -->
+  <div id="mainForm">
+
+    <!-- PROGRESS -->
+    <div class="progress-wrap" id="progressBar">
+      <div class="prog-step">
+        <div class="prog-dot active" id="pd1">1</div>
+        <div class="prog-label active" id="pl1">Contacto</div>
+      </div>
+      <div class="prog-line" id="pline1"></div>
+      <div class="prog-step">
+        <div class="prog-dot" id="pd2">2</div>
+        <div class="prog-label" id="pl2">Solicitud</div>
+      </div>
+      <div class="prog-line" id="pline2"></div>
+      <div class="prog-step">
+        <div class="prog-dot" id="pd3">3</div>
+        <div class="prog-label" id="pl3">Artículo</div>
+      </div>
+      <div class="prog-line" id="pline3"></div>
+      <div class="prog-step">
+        <div class="prog-dot" id="pd4">4</div>
+        <div class="prog-label" id="pl4">Colección</div>
+      </div>
+      <div class="prog-line" id="pline4"></div>
+      <div class="prog-step">
+        <div class="prog-dot" id="pd5">5</div>
+        <div class="prog-label" id="pl5">Confirmar</div>
+      </div>
+    </div>
+
+    <!-- STEP 1: CONTACT -->
+    <div id="step1" class="animate-in">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-user"></i>Datos de contacto</div>
+        <div class="grid-2">
+          <div class="field"><label>Nombre completo <span>*</span></label><input type="text" id="f_name" placeholder="Tu nombre completo"></div>
+          <div class="field"><label>Correo electrónico <span>*</span></label><input type="email" id="f_email" placeholder="tu@email.com"></div>
+          <div class="field"><label>Club / Organización</label><input type="text" id="f_club" placeholder="Nombre del club o entidad"></div>
+          <div class="field"><label>País</label>
+            <select id="f_country">
+              <option value="">— Selecciona —</option>
+              <option>United Kingdom</option><option>Greece</option><option>Portugal</option><option>Switzerland</option><option>Italy</option><option>France</option><option>Belgium</option><option>Deutschland</option><option>Nederlanden</option><option>Spain</option><option>Austria</option><option>Slovenia</option><option>Argentina</option><option>Chile</option><option>Croatia</option><option>United States of America</option><option>Mexico</option><option>Ireland</option><option>Lithuania</option><option>Australia</option><option>Noruega</option><option>Israel</option><option>Iceland</option><option>Denmark</option><option>Andorra</option><option>Hungary</option><option>Sweden</option><option>Brasil</option><option>Finland</option><option>Rumanía</option>
+            </select>
+          </div>
+          <div class="field"><label>Deporte</label>
+            <select id="f_sport">
+              <option value="">— Selecciona —</option>
+              <option>Beachsoccer</option><option>Sportswear</option><option>Gaelic Football</option><option>Irish Dance</option><option>Quidditch</option><option>Netball</option><option>Archery</option><option>Artistic Gymnastic</option><option>Badminton</option><option>Basketball</option><option>Cycling</option><option>Fitness</option><option>European Football</option><option>Frisbee</option><option>Handball</option><option>Hockey</option><option>Indoor football/Futsal</option><option>Korfbal</option><option>Racket Sports</option><option>Rhythmic Gymnastic</option><option>Rugby</option><option>Running</option><option>Swimming</option><option>Tennis</option><option>Volleyball</option><option>Custom</option>
+            </select>
+          </div>
+          <div class="field"><label>Fecha de entrega deseada</label><input type="date" id="f_deadline"></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="goStep(2)">Siguiente <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: REQUEST TYPE -->
+    <div id="step2" style="display:none;" class="animate-in">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-palette"></i>Tipo de solicitud</div>
+        <div class="radio-group">
+          <label class="radio-opt" onclick="pickRT(this,'rt1')">
+            <input type="radio" name="rt" value="rt1">
+            <div><div class="radio-opt-title">1 — Colección existente Geff</div><div class="radio-opt-desc">Aplicar una de las 135 colecciones al artículo sin modificaciones</div></div>
+          </label>
+          <label class="radio-opt" onclick="pickRT(this,'rt2')">
+            <input type="radio" name="rt" value="rt2">
+            <div><div class="radio-opt-title">2 — Adaptar referencia visual</div><div class="radio-opt-desc">Tienes una imagen o referencia y quieres que el diseño se base en ella</div></div>
+          </label>
+          <label class="radio-opt" onclick="pickRT(this,'rt3')">
+            <input type="radio" name="rt" value="rt3">
+            <div><div class="radio-opt-title">3 — Diseño desde cero</div><div class="radio-opt-desc">Envías los insumos (logo, colores, brief) y creamos algo nuevo</div></div>
+          </label>
+          <label class="radio-opt" onclick="pickRT(this,'rt4')">
+            <input type="radio" name="rt" value="rt4">
+            <div><div class="radio-opt-title">4 — Adaptar diseño existente</div><div class="radio-opt-desc">Tienes un diseño final que quieres modificar o adaptar a otro artículo</div></div>
+          </label>
+        </div>
+
+        <!-- CONDITIONAL: rt2 -->
+        <div class="cond" id="cond_rt2">
+          <div class="field">
+            <label>Archivo de referencia <span style="color:var(--text3); font-weight:400;">(PDF, AI, JPG, SVG únicamente)</span></label>
+            <div class="upload-zone" onclick="document.getElementById('up2').click()">
+              <i class="ti ti-cloud-upload"></i>
+              <div class="uz-text">Haz clic para subir tu referencia</div>
+              <div class="uz-formats">PDF · Adobe Illustrator (.ai) · JPG · SVG</div>
+              <input type="file" id="up2" style="display:none" accept=".pdf,.ai,.jpg,.jpeg,.svg" onchange="checkFile(this,'fm2ok','fm2err','fn2')">
+            </div>
+            <div class="file-msg ok" id="fm2ok"><i class="ti ti-circle-check"></i> <span id="fn2"></span></div>
+            <div class="file-msg err" id="fm2err"><i class="ti ti-alert-circle"></i> Formato no permitido. Solo se aceptan PDF, AI, JPG o SVG. No se permiten audios ni otros formatos.</div>
+          </div>
+          <div class="field"><label>O comparte un enlace de nube (Drive, Dropbox…)</label><input type="url" id="f_link2" placeholder="https://drive.google.com/..."></div>
+        </div>
+
+        <!-- CONDITIONAL: rt3 -->
+        <div class="cond" id="cond_rt3">
+          <div class="field">
+            <label>Insumos del diseño <span style="color:var(--text3); font-weight:400;">(PDF, AI, JPG, SVG únicamente)</span></label>
+            <div class="upload-zone" onclick="document.getElementById('up3').click()">
+              <i class="ti ti-cloud-upload"></i>
+              <div class="uz-text">Logo, guía de colores, referencias…</div>
+              <div class="uz-formats">PDF · Adobe Illustrator (.ai) · JPG · SVG</div>
+              <input type="file" id="up3" style="display:none" accept=".pdf,.ai,.jpg,.jpeg,.svg" onchange="checkFile(this,'fm3ok','fm3err','fn3')">
+            </div>
+            <div class="file-msg ok" id="fm3ok"><i class="ti ti-circle-check"></i> <span id="fn3"></span></div>
+            <div class="file-msg err" id="fm3err"><i class="ti ti-alert-circle"></i> Formato no permitido. Solo se aceptan PDF, AI, JPG o SVG. No se permiten audios ni otros formatos.</div>
+          </div>
+          <div class="field"><label>O comparte un enlace de nube</label><input type="url" id="f_link3" placeholder="https://drive.google.com/..."></div>
+          <div class="field"><label>Brief creativo <span>*</span></label><textarea id="f_brief" placeholder="Describe el estilo que buscas: colores del equipo, elementos clave, sensación visual, referencias de inspiración..."></textarea></div>
+        </div>
+
+        <!-- CONDITIONAL: rt4 -->
+        <div class="cond" id="cond_rt4">
+          <div class="field">
+            <label>Diseño actual <span style="color:var(--text3); font-weight:400;">(PDF, AI, JPG, SVG únicamente)</span></label>
+            <div class="upload-zone" onclick="document.getElementById('up4').click()">
+              <i class="ti ti-cloud-upload"></i>
+              <div class="uz-text">Sube el diseño que quieres adaptar</div>
+              <div class="uz-formats">PDF · Adobe Illustrator (.ai) · JPG · SVG</div>
+              <input type="file" id="up4" style="display:none" accept=".pdf,.ai,.jpg,.jpeg,.svg" onchange="checkFile(this,'fm4ok','fm4err','fn4')">
+            </div>
+            <div class="file-msg ok" id="fm4ok"><i class="ti ti-circle-check"></i> <span id="fn4"></span></div>
+            <div class="file-msg err" id="fm4err"><i class="ti ti-alert-circle"></i> Formato no permitido. Solo se aceptan PDF, AI, JPG o SVG. No se permiten audios ni otros formatos.</div>
+          </div>
+          <div class="field"><label>O comparte un enlace de nube</label><input type="url" id="f_link4" placeholder="https://drive.google.com/..."></div>
+          <div class="field"><label>¿Qué necesitas modificar o adaptar? <span>*</span></label><textarea id="f_mod" placeholder="Describe exactamente qué cambios quieres: artículo destino, colores a cambiar, elementos a añadir o eliminar..."></textarea></div>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="goStep(1)"><i class="ti ti-arrow-left"></i></button>
+          <button class="btn btn-primary" onclick="goStep(3)">Siguiente <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: ARTICLE -->
+    <div id="step3" style="display:none;" class="animate-in">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-shirt"></i>Selección de artículo</div>
+        <p style="font-size:13px; color:var(--text2); margin-bottom:1rem;">Busca y selecciona el artículo sobre el que quieres aplicar el diseño. Cada solicitud corresponde a un artículo.</p>
+        <div class="search-wrap">
+          <i class="ti ti-search"></i>
+          <input type="text" class="search-input" id="artSearch" placeholder="Buscar artículo… (ej: maillot, hoodie, shorts)" oninput="filterArt()">
+        </div>
+        <div class="scroll-list" id="artList"></div>
+        <div id="artPill" style="display:none;" class="sel-pill"><i class="ti ti-check"></i> <span id="artPillName"></span></div>
+        <div class="field" style="margin-top:1.25rem;">
+          <label>Notas del artículo (tallas, cantidades, color base, personalización adicional…)</label>
+          <textarea id="f_artnotes" placeholder="Ej: 12 adultos + 4 junior, base blanca, número y nombre en espalda..."></textarea>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="goStep(2)"><i class="ti ti-arrow-left"></i></button>
+          <button class="btn btn-primary" onclick="goStep(4)">Siguiente <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: COLLECTION -->
+    <div id="step4" style="display:none;" class="animate-in">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-layout-grid"></i>Colección / Patrón Geff</div>
+        <p style="font-size:13px; color:var(--text2); margin-bottom:1rem;">Selecciona una o varias colecciones como referencia visual. Puedes ver todas las colecciones en el catálogo PDF adjunto.</p>
+        <input type="text" id="collSearch" placeholder="Buscar colección…" style="margin-bottom:10px;" oninput="filterColl()">
+        <div class="coll-grid" id="collGrid"></div>
+        <div id="collPill" style="display:none;" class="sel-pill" style="flex-wrap:wrap;"><i class="ti ti-check"></i> <span id="collPillNames"></span></div>
+        <div class="field" style="margin-top:1.25rem;">
+          <label>Colores del club / equipo</label>
+          <input type="text" id="f_colors" placeholder="Ej: #003399 azul, #FFFFFF blanco, #FFD700 dorado">
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="goStep(3)"><i class="ti ti-arrow-left"></i></button>
+          <button class="btn btn-primary" onclick="goStep(5)">Revisar solicitud <i class="ti ti-arrow-right"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 5: SUMMARY -->
+    <div id="step5" style="display:none;" class="animate-in">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-clipboard-check"></i>Resumen de tu solicitud</div>
+        <div id="summaryRows"></div>
+        <div class="notice" style="margin-top:1.5rem;">
+          <i class="ti ti-info-circle"></i>
+          <div><strong style="color:var(--text);">Política de cambios:</strong> Esta solicitud incluye <strong style="color:var(--text);">3 revisiones gratuitas</strong>. A partir de la cuarta revisión, cada cambio adicional tiene un coste de <strong style="color:var(--yellow);">5 € por cambio</strong>. El primer boceto se entrega en aproximadamente <strong style="color:var(--text);">8 horas</strong> desde la apertura del ticket.</div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-outline" onclick="goStep(4)"><i class="ti ti-arrow-left"></i></button>
+          <button class="btn btn-primary" onclick="submitTicket()"><i class="ti ti-send"></i> Abrir ticket de diseño</button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /mainForm -->
+
+  <!-- TICKET RESULT -->
+  <div id="ticketResult" class="animate-in">
+    <div class="ticket-header">
+      <div class="tick-icon"><i class="ti ti-check"></i></div>
+      <div class="ticket-id" id="tId"></div>
+      <div class="ticket-date" id="tDate"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-file-description"></i>Detalle del ticket</div>
+      <div id="tSummaryRows"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-clock"></i>Tiempos estimados</div>
+      <div class="time-grid" id="timeGrid"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-refresh"></i>Seguimiento de cambios</div>
+      <div style="margin-bottom:1rem;">
+        <p style="font-size:12px; color:var(--text2); margin-bottom:10px;">Cambios incluidos (3 gratuitos). El 4.º cambio en adelante: <strong style="color:var(--yellow);">5 € / cambio</strong>.</p>
+        <div class="changes-track" id="changesDots"></div>
+      </div>
+      <div class="add-change-area">
+        <textarea id="changeInput" placeholder="Describe el cambio que necesitas..."></textarea>
+        <button class="btn btn-primary" style="flex-shrink:0;" onclick="addChange()"><i class="ti ti-plus"></i> Añadir</button>
+      </div>
+      <div class="changes-log" id="changesLog"></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><i class="ti ti-mail"></i>Notificaciones</div>
+      <div class="notif-box">
+        <strong>Solicitante:</strong> Se ha enviado confirmación a <strong id="tEmail"></strong> con el número de ticket y los detalles de la solicitud.<br><br>
+        <strong>Equipo de diseño:</strong> <strong>design@geff.eu</strong> ha recibido notificación de apertura del ticket <strong id="tIdNotif"></strong> y procederá con el boceto.
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:1.5rem;">
+      <button class="btn btn-outline" onclick="resetAll()"><i class="ti ti-refresh"></i> Nueva solicitud</button>
+    </div>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <p>© Geff Sport · <a href="mailto:design@geff.eu">design@geff.eu</a> · Diseño gráfico técnico deportivo</p>
+</footer>
+
+<script>
+const ARTICLES = ["ADELPHO_PANTCHANDAL ALGODON","BACKPACK BIG","BACKPACK SMALL","BIB","BIKINI","BIKINI MAXI","BIKINI MINI","BIKINI TOP","BIKINI TOP ZAK","BIKINI ZAK","BOTTLE COVER","BUCKET HAT","Camiseta algodón voley","CASUAL 6535 UNISEX","CASUAL 6535 UNISEX BLUE CHINE","CASUAL 6535 UNISEX GREY CHINE","CASUAL 6535 WOMAN","CCF","CCFH","CCM","CCMH","CCR","CCR 2.0","CHALECO PROJOB 5706 CLIQUE","CHALECO VALENTO REPORTER","CLIPBOARD","COJIN (45X45)","COMP SWIMSUIT","COMPUTER CASE","COTTON FEEL HOODIE","COTTON FEEL JOGGER","COTTON FEEL POLO NECK","COTTON TOWEL 50X100","COTTON TOWEL 70X140","CREV","CREV 2.0","CREV MR","CULOTTE","CULOTTE LONG","CULOTTE WOMAN","CYCLING JACKET","DELANTAL","DELANTAL BASIC","DOUBLE","DOUBLE BASIC","DOUBLE PANTLONG","DRESS","DRESS ZAK","ELASTIC SHORT ACTIVE","Estampación","EXPRESS","EXPRESS COLOR","EXPRESS SM","EXPRESS WOMAN","FLAG","FOULARD 70X200","GILET","GMLCF","GMLSF","HHD","HHD ZAK","HMC","HMC ACTIVE","HMC BASIC","HMC CORE","HMC LONG SLEEVE","HMC POLO NECK","HMC PRO","HMC PROMO","HMC SLIM","HMC VN","HMC ZAK","HML ACTIVE","HML ZAK","HMR","HMR BASIC","HMR ELASTIC LONG SLEEVE","HMR ELASTIC SHORT SLEEVE","HMR LONG SLEEVE","HMR REVERSIBLE","HRUGBY","HSM","HSM ACTIVE","HSM BASIC","HSM ELASTIC","HSM RUGBY","HSW","HSW 2.0","HSW ZIP","HT ACTIVE","HT BASIC","HT PROMO","LEGGINS","LEGGINS ACTIVE","LEGGINS LONG","MAILLOT BASIC","MAILLOT BASIC 2.0","MAILLOT ELITE","MAILLOT ELITE LONG SLEEVE","MAILLOT PRO","MAILLOT PRO LONG SLEEVE","MAILLOT PRO WOMAN","MHD","MHD ZAK","MMC","MMC ACTIVE","MMC ELASTIC","MMC LONG SLEEVE","MMC PROMO","MMC ZAK","MMR","MMR ACTIVE","MMR BASIC","MMR ELASTIC LONG SLEEVE","MMR ELASTIC SHORT SLEEVE","MMR LONG SLEEVE","MOUSE PAD","MRUGBY","MSM","MSM BASIC","MSM VN","MSW","MSW 2.0","MSW ZIP","MT ACTIVE","MT BASIC","MT PROMO","NECK WARMER","PANTACTIVE","PANTLONG","PANTLONG BASIC","PANTLONG PRO","PANTPRO","PANTREV","PANTSHORT","PANTSHORT BASIC","PANTSHORT PRO","PANTTENNIS","PAREO 140X140","PAREO DRESS","PATCH","PENCIL CASE","POLAR BLANKET","POLO EXPRESS UNISEX","POLO EXPRESS WOMAN","POLO PIQUE WOMAN","POLO PIQUÉ UNISEX","POLO UNISEX","POLO UNISEX LONG SLEEVE","POLO WOMAN","PROBASKET","PROBASKET WOMAN","PROMO T-SHIRT","PRORUGBY","REVERSIBLE VN","RUGBY BIB","SCARF","SHORT","SHORT BASIC","SHORT CORE","SHORT WW","SKIRT","SKIRT 2.0","SKIRT 3.0","SKIRT MINI","SMALL BAG","SOCKS","SOFTSHELL UNISEX","SOFTSHELL WOMAN","SPORTBAG 60","SPORTBAG 75","SST","SWIMSUIT","SWIMSUIT LONG","SWIMWEAR WOMAN","T-SHIRT PET","TABLECLOTH","TABLET CASE","TIGHT","TIGHT 2.0","TIGHT ACTIVE WOMAN","TIGHT LPRO","TIGHT MINI","TOP","TOTE BAG 38X34","TOTE BAG BASIC","TOTE BAG PREMIUM","TOWEL 50x100","TOWEL 80x155","WAIST BAG"];
+
+const COLLECTIONS = ["Aalborg","Adana","Aether","Annecy","Antalya","Antwerp","Arcadia","Aroquipa","Arionex","Athens","Augmenta","Aveiro","Bath","Belfast","Bergen","Berna","Bilbao","Binibeca","Bologna","Bonifacio","Brasov","Bratislava","Brighton","Brno","Bruges","Brussels","Bucharest","Budapest","Buenos Aires","Cádiz","Córdoba","Cagliari","Cardiff","Casablanca","Cascais","Colmar","Cologne","Colonia","Copenhagen","Cryonic","Cusco","Cylenth","Dijon","Dresde","Dublin","Dubrovnik","Edinburgh","Estrasburgo","Ferrara","Florencia","Funchal","Galway","Gante","Gdansk","Genoa","Ghent","Glasgow","Glitch","Granada","Graz","Haifa","Hamburg","Istanbul","Izmir","Jaipur","Kalamata","Kalmar","Korvia","Kotor","Krakow","Kyntra","Lanzarote","Leipzig","León","Lille","Liubliana","Liverpool","Lovaina","Lucerna","Lumina","Lyon","Lytix","Lyzium","Malmö","Mannheim","Marsella","Maspalomas","Memphis","Mérida","Modulux","Mons","Nantes","Napoli","Neural","Nimega","Nomadik","Nova","Obliva","Odense","Osaka","Oxenth","Palermo","Palma","Pilsen","Rímini","Róterdam","Riga","Río de Janeiro","Rodas","Salamanca","San Diego","Santana","Sevilla","Shanghái","Sofía","Spectra","Sylor","Tampere","Tessera","Tirana","Trionix","Turin","Utrecht","Valparaíso","Veltrax","Vexora","Vorion","Vyntor","Wroclaw","Xelvia","Zagreb","Zenithor","Zentrix","Zorvex","Zwolle"];
+
+const SWATCHES = ['#21bec5','#efe300','#e63462','#7c3aed','#f97316','#0ea5e9','#22c55e','#ec4899','#f59e0b','#6366f1','#14b8a6','#ef4444','#8b5cf6','#10b981','#f59e0b'];
+
+let selArticle = '';
+let selCollections = [];
+let changes = [];
+let currentStep = 1;
+let ticketStore = {};
+
+// ── NAVIGATION ──
+function goStep(n) {
+  if (n === 1) {} // no validation needed
+  if (n > 1) {
+    const name = document.getElementById('f_name').value.trim();
+    const email = document.getElementById('f_email').value.trim();
+    if (!name || !email) { alert('Por favor, completa tu nombre y email antes de continuar.'); return; }
+  }
+  for (let i = 1; i <= 5; i++) {
+    const s = document.getElementById('step' + i);
+    if (s) { s.style.display = i === n ? '' : 'none'; if(i===n) s.classList.add('animate-in'); }
+    const pd = document.getElementById('pd' + i);
+    const pl = document.getElementById('pl' + i);
+    if (pd) { pd.className = 'prog-dot' + (i < n ? ' done' : i === n ? ' active' : ''); if(i<n) pd.innerHTML = '<i class="ti ti-check" style="font-size:12px;"></i>'; else pd.textContent = i; }
+    if (pl) { pl.className = 'prog-label' + (i < n ? ' done' : i === n ? ' active' : ''); }
+    const line = document.getElementById('pline' + i);
+    if (line) line.className = 'prog-line' + (i < n ? ' done' : '');
+  }
+  currentStep = n;
+  if (n === 3) renderArticles('');
+  if (n === 4) renderCollections('');
+  if (n === 5) renderSummary();
+  window.scrollTo({ top: document.getElementById('formSection').offsetTop - 80, behavior: 'smooth' });
+}
+
+// ── RADIO SELECT ──
+function pickRT(el, val) {
+  document.querySelectorAll('.radio-opt').forEach(r => r.classList.remove('sel'));
+  el.classList.add('sel');
+  ['rt2','rt3','rt4'].forEach(k => {
+    const c = document.getElementById('cond_' + k);
+    if (c) c.style.display = val === k ? 'block' : 'none';
+  });
+}
+
+// ── FILE VALIDATION ──
+function checkFile(input, okId, errId, nameId) {
+  const ok = document.getElementById(okId);
+  const err = document.getElementById(errId);
+  const nm = document.getElementById(nameId);
+  if (!input.files || !input.files[0]) return;
+  const name = input.files[0].name.toLowerCase();
+  const valid = ['.pdf','.ai','.jpg','.jpeg','.svg'].some(ext => name.endsWith(ext));
+  ok.style.display = valid ? 'flex' : 'none';
+  err.style.display = valid ? 'none' : 'flex';
+  if (nm) nm.textContent = input.files[0].name;
+  if (!valid) input.value = '';
+}
+
+// ── ARTICLES ──
+function renderArticles(q) {
+  const filtered = ARTICLES.filter(a => a.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('artList').innerHTML = filtered.map(a =>
+    `<div class="scroll-list-item${selArticle === a ? ' picked' : ''}" onclick="pickArt('${a.replace(/'/g, "&#39;").replace(/"/g, '&quot;')}')">${a}</div>`
+  ).join('') || '<div class="scroll-list-item" style="cursor:default;color:var(--text3);">Sin resultados</div>';
+}
+function filterArt() { renderArticles(document.getElementById('artSearch').value); }
+function pickArt(name) {
+  selArticle = name;
+  document.getElementById('artPill').style.display = 'inline-flex';
+  document.getElementById('artPillName').textContent = name;
+  renderArticles(document.getElementById('artSearch').value);
+}
+
+// ── COLLECTIONS ──
+function renderCollections(q) {
+  const filtered = COLLECTIONS.filter(c => c.toLowerCase().includes(q.toLowerCase()));
+  document.getElementById('collGrid').innerHTML = filtered.map((c, i) =>
+    `<div class="coll-item${selCollections.includes(c) ? ' sel' : ''}" onclick="toggleColl('${c.replace(/'/g,"&#39;")}')">
+      <div class="coll-swatch" style="background:${SWATCHES[i % SWATCHES.length]};"></div>
+      ${c}
+    </div>`
+  ).join('');
+}
+function filterColl() { renderCollections(document.getElementById('collSearch').value); }
+function toggleColl(name) {
+  const idx = selCollections.indexOf(name);
+  if (idx > -1) selCollections.splice(idx, 1); else selCollections.push(name);
+  document.getElementById('collPill').style.display = selCollections.length ? 'inline-flex' : 'none';
+  document.getElementById('collPillNames').textContent = selCollections.join(', ');
+  renderCollections(document.getElementById('collSearch').value);
+}
+
+// ── SUMMARY ──
+function renderSummary() {
+  const rt = document.querySelector('input[name=rt]:checked');
+  const labels = { rt1: 'Colección existente Geff', rt2: 'Adaptar referencia visual', rt3: 'Diseño desde cero', rt4: 'Adaptar diseño existente' };
+  const rows = [
+    ['Nombre', document.getElementById('f_name').value || '—'],
+    ['Email', document.getElementById('f_email').value || '—'],
+    ['Club / Organización', document.getElementById('f_club').value || '—'],
+    ['País', document.getElementById('f_country').value || '—'],
+    ['Deporte', document.getElementById('f_sport').value || '—'],
+    ['Tipo de solicitud', rt ? labels[rt.value] : '—'],
+    ['Artículo', selArticle || '—'],
+    ['Notas del artículo', document.getElementById('f_artnotes').value || '—'],
+    ['Colecciones seleccionadas', selCollections.length ? selCollections.join(', ') : '—'],
+    ['Colores del equipo', document.getElementById('f_colors').value || '—'],
+    ['Fecha de entrega deseada', document.getElementById('f_deadline').value || '—'],
+  ];
+  document.getElementById('summaryRows').innerHTML = rows.map(r =>
+    `<div class="summary-row"><span class="sr-k">${r[0]}</span><span class="sr-v">${r[1]}</span></div>`
+  ).join('');
+}
+
+// ── SUBMIT ──
+function genTicketId() {
+  const d = new Date();
+  const p = n => String(n).padStart(2,'0');
+  return `GFF-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${Math.floor(1000+Math.random()*9000)}`;
+}
+function submitTicket() {
+  const name = document.getElementById('f_name').value.trim();
+  const email = document.getElementById('f_email').value.trim();
+  if (!name || !email) { alert('Completa nombre y email.'); return; }
+  const rt = document.querySelector('input[name=rt]:checked');
+  const labels = { rt1: 'Colección existente Geff', rt2: 'Adaptar referencia visual', rt3: 'Diseño desde cero', rt4: 'Adaptar diseño existente' };
+  const id = genTicketId();
+  const now = new Date();
+  const deadline = document.getElementById('f_deadline').value;
+  ticketStore[id] = {
+    id, name, email,
+    club: document.getElementById('f_club').value,
+    country: document.getElementById('f_country').value,
+    sport: document.getElementById('f_sport').value,
+    requestType: rt ? labels[rt.value] : '—',
+    article: selArticle || '—',
+    artNotes: document.getElementById('f_artnotes').value,
+    collections: selCollections.join(', ') || '—',
+    colors: document.getElementById('f_colors').value,
+    deadline,
+    createdAt: now.toISOString(),
+    changes: []
+  };
+  changes = [];
+  showTicket(id);
+}
+
+function showTicket(id) {
+  const t = ticketStore[id];
+  if (!t) return;
+  const now = new Date(t.createdAt);
+  document.getElementById('tId').textContent = t.id;
+  document.getElementById('tDate').textContent = `Abierto el ${now.toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'})} · ${now.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}`;
+  document.getElementById('tEmail').textContent = t.email;
+  document.getElementById('tIdNotif').textContent = t.id;
+
+  const rows = [
+    ['Solicitante', t.name], ['Email', t.email], ['Club', t.club||'—'],
+    ['País', t.country||'—'], ['Deporte', t.sport||'—'],
+    ['Tipo de solicitud', t.requestType], ['Artículo', t.article],
+    ['Notas', t.artNotes||'—'], ['Colecciones', t.collections],
+    ['Colores del equipo', t.colors||'—'], ['Entrega deseada', t.deadline||'—'],
+  ];
+  document.getElementById('tSummaryRows').innerHTML = rows.map(r =>
+    `<div class="summary-row"><span class="sr-k">${r[0]}</span><span class="sr-v">${r[1]}</span></div>`
+  ).join('');
+
+  const bocetoDt = new Date(now.getTime() + 8*60*60*1000);
+  let deadlineBadge = '';
+  if (t.deadline) {
+    const dd = new Date(t.deadline);
+    const diff = Math.ceil((dd - now)/(1000*60*60*24));
+    deadlineBadge = `<div class="time-card"><i class="ti ti-calendar"></i><div><div class="time-card-label">Entrega deseada</div><div class="time-card-val">${dd.toLocaleDateString('es-ES',{day:'2-digit',month:'short',year:'numeric'})} <span style="font-size:12px;color:var(--text2);">(${diff > 0 ? diff+' días' : 'urgente'})</span></div></div></div>`;
+  }
+  document.getElementById('timeGrid').innerHTML = `
+    <div class="time-card"><i class="ti ti-brush"></i><div><div class="time-card-label">Primer boceto</div><div class="time-card-val">~8 horas · ${bocetoDt.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})}</div></div></div>
+    ${deadlineBadge}
+    <div class="time-card"><i class="ti ti-mail"></i><div><div class="time-card-label">Notificación a</div><div class="time-card-val">design@geff.eu</div></div></div>`;
+
+  renderChangeDots(t.changes);
+  renderChangesLog(t.changes);
+
+  document.getElementById('mainForm').style.display = 'none';
+  document.getElementById('ticketResult').style.display = '';
+  ticketStore['__current'] = id;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function renderChangeDots(ch) {
+  let html = '';
+  for (let i = 1; i <= 3; i++) {
+    const used = ch.length >= i;
+    html += `<div class="c-dot free${used?' used':''}">${used ? '<i class="ti ti-check" style="font-size:13px;"></i>' : i}</div>`;
+  }
+  if (ch.length > 3) {
+    for (let i = 4; i <= ch.length; i++) {
+      html += `<div class="c-dot paid">${i}</div>`;
+    }
+  } else {
+    html += `<div class="c-dot paid" title="Cambios adicionales: 5€ c/u" style="opacity:0.5;">4+</div>`;
+  }
+  document.getElementById('changesDots').innerHTML = html;
+}
+
+function renderChangesLog(ch) {
+  document.getElementById('changesLog').innerHTML = ch.map((c, i) =>
+    `<div class="change-entry"><span class="change-num">#${i+1}</span><span class="change-text">${c}</span>${i >= 3 ? '<span class="change-cost">+5€</span>' : ''}</div>`
+  ).join('');
+}
+
+function addChange() {
+  const text = document.getElementById('changeInput').value.trim();
+  if (!text) return;
+  const id = ticketStore['__current'];
+  if (!ticketStore[id]) return;
+  ticketStore[id].changes.push(text);
+  renderChangeDots(ticketStore[id].changes);
+  renderChangesLog(ticketStore[id].changes);
+  document.getElementById('changeInput').value = '';
+}
+
+function resetAll() {
+  selArticle = ''; selCollections = []; changes = [];
+  document.getElementById('ticketResult').style.display = 'none';
+  document.getElementById('mainForm').style.display = '';
+  ['f_name','f_email','f_club','f_colors','f_brief','f_mod','f_artnotes'].forEach(id => { const el = document.getElementById(id); if(el) el.value=''; });
+  document.querySelectorAll('.radio-opt').forEach(r => r.classList.remove('sel'));
+  document.querySelectorAll('.cond').forEach(c => c.style.display = 'none');
+  document.getElementById('artPill').style.display = 'none';
+  document.getElementById('collPill').style.display = 'none';
+  goStep(1);
+  window.scrollTo({ top: document.getElementById('formSection').offsetTop - 80, behavior: 'smooth' });
+}
+
+// ── LOOKUP ──
+function toggleLookup() {
+  const p = document.getElementById('lookupPanel');
+  p.classList.toggle('show');
+}
+function lookupTicket() {
+  const val = document.getElementById('lookupInput').value.trim().toUpperCase();
+  const msg = document.getElementById('lookupMsg');
+  if (ticketStore[val]) {
+    document.getElementById('lookupPanel').classList.remove('show');
+    ticketStore['__current'] = val;
+    showTicket(val);
+  } else {
+    msg.textContent = 'Ticket no encontrado. Verifica el número e inténtalo de nuevo.';
+    msg.style.color = '#ef4444';
+  }
+}
+
+// ── INIT ──
+document.addEventListener('DOMContentLoaded', () => {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('f_deadline').min = today;
+  renderArticles('');
+  renderCollections('');
+});
+</script>
+</body>
+</html>
